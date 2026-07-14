@@ -14,6 +14,18 @@ Default branch: main
 - The State Engine direction is a single append-only event/state model covering workflow runs, file mutations, before/after hashes, expected versus observed mutations, success/failure/partial outcomes, provenance, and later cross-device endpoint state transfer.
 - File creation/update should converge on a single controlled mutation-authority workflow family; other workflows should emit intents rather than mutate files directly.
 
+## Healer single-scheduler migration
+
+- Sole managed scheduling authority: `StegVerse-Labs/StegVerse-Healer`.
+- The initial scheduler scan found automatic schedules in:
+  - `.github/workflows/uptime.yml`
+  - `.github/workflows/scw_orchestrator.yml`
+- Neither schedule may be removed until its purpose, referenced scripts, secrets, artifacts, and replacement dispatch route are reconstructed.
+- SCW remains disabled in `StegVerse-Healer/data/orchestrator_targets.json` until a verified existing workflow or new event-driven entrypoint is installed.
+- The preferred migration is to adapt an existing SCW orchestrator to `workflow_dispatch` rather than add an unnecessary duplicate workflow.
+- Required uptime monitoring must be preserved by moving only its clock to Healer, not by deleting its checks.
+- Obsolete workflow paths may use `StegVerse-Healer/templates/disabled_legacy_workflow.yml` only after retained logic is migrated and provenance is recorded.
+
 ## Completed work and evidence
 
 Recent durable commits include:
@@ -32,6 +44,8 @@ Recent durable commits include:
 3. Several historical workflows repeatedly failed in commit steps with `syntax error: unexpected end of file`; do not assume trailing-newline loss as the root cause without inspecting the actual generated shell script. Missing `fi`, malformed heredocs, or prior automated rewrites remain plausible causes.
 4. Earlier workflow scripts used PyYAML in ways that may coerce the YAML key `on` into a boolean under YAML 1.1 semantics. Any serializer that rewrites workflow files must preserve GitHub Actions trigger syntax and must not mass-rewrite valid workflows without round-trip tests.
 5. Quarantining syntactically broken workflows is acceptable as containment, but replacement stubs must not erase the only durable copy of original workflow logic. Preserve originals outside `.github/workflows/` with hashes and provenance.
+6. The bodies and dependency graphs of `uptime.yml` and `scw_orchestrator.yml` have not yet been fully reconstructed for scheduler migration.
+7. `HEALER_GH_TOKEN` availability for cross-repository dispatch has not been verified.
 
 ## Required next actions
 
@@ -53,16 +67,22 @@ Owner: successor SCW automation/AI-review session unless explicitly reassigned.
 6. Add pre/post file snapshots and canonical SHA-256 hashing around every mutation-authority task, with explicit expected mutation class and observed outcome (`success`, `partial_success`, `partial_failure`, `failure`).
 7. Introduce a machine-readable mutation intent schema and route all later file creation/update through the controlled writer family.
 8. Only after the AI-review artifacts are durably produced should the workflow be allowed to make broader direct-to-main repairs.
+9. Fetch and reconstruct `.github/workflows/uptime.yml` and `.github/workflows/scw_orchestrator.yml` completely.
+10. Select or adapt the SCW Healer-dispatched entrypoint and record its accepted inputs.
+11. Move required clocks to Healer, remove the corresponding SCW schedules, and preserve all required checks.
+12. Enable SCW in the Healer target registry only after a controlled manual dispatch succeeds.
 
 ## Pending validation
 
 - Confirm whether `OPENAI_API_KEY` and `GH_STEGVERSE_AI_TOKEN` exist and have the intended least-privilege scopes. Never print either secret.
 - Confirm the expanded AI review can create its state/docs outputs and persist them on `main`.
 - Confirm any direct-to-main auto-fix has deterministic validation, rollback metadata, and an auditable pre/post state record.
+- Confirm Healer can dispatch the selected SCW entrypoint using `HEALER_GH_TOKEN`.
+- Confirm SCW contains zero unauthorized schedules after migration.
 
 ## Permitted continuation scope
 
-The successor may inspect, validate, and repair SCW workflow automation; create state-engine tracking artifacts; and implement deterministic low-risk workflow fixes. High-risk deployment, secret, release, or cross-repository mutations require explicit policy/authority checks before direct commit.
+The successor may inspect, validate, and repair SCW workflow automation; create state-engine tracking artifacts; implement deterministic low-risk workflow fixes; adapt an event-driven Healer entrypoint; and migrate required schedules to Healer. High-risk deployment, secret, release, or cross-repository mutations require explicit policy/authority checks before direct commit.
 
 ## Remaining installation targets
 
@@ -72,6 +92,8 @@ Within `StegVerse-Labs/SCW`:
 - State Engine pre/post mutation tracking.
 - Controlled single-writer intent/apply architecture.
 - AI-review escalation for quarantined workflows.
+- Verified event-driven Healer dispatch entrypoint.
+- Schedule-free retained uptime and orchestration logic.
 
 Future ecosystem destinations, after SCW stabilization:
 
@@ -83,4 +105,4 @@ Future ecosystem destinations, after SCW stabilization:
 
 ## Archival trigger
 
-This handoff is the authoritative continuation source for this session. Future work must proceed from this file, repository history, Actions logs, and any created issues/receipts; this conversation is not required for continuation.
+This handoff is the authoritative continuation source. Future work must proceed from this file, repository history, Actions logs, Healer registry state, and created issues/receipts; conversation context is not required after the listed scheduler migration findings are preserved here.
