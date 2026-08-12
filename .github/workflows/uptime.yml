@@ -1,34 +1,20 @@
-name: Uptime Probe
+name: SCW Uptime Compatibility Marker
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: {}
 
-permissions:
-  contents: read
-
-concurrency:
-  group: scw-uptime-probe
-  cancel-in-progress: true
+permissions: {}
 
 jobs:
-  probe:
+  retired:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install dependencies
-        run: python -m pip install requests
-      - name: Probe and update local status state
-        run: python scripts/status/uptime_probe.py
-      - name: Publish status into site_pages
-        run: bash scripts/status/publish_status.sh
-      - name: Summarize authority boundary
-        if: always()
+      - name: Record sovereign replacement
         run: |
-          echo "## SCW Uptime Probe" >> "$GITHUB_STEP_SUMMARY"
-          echo "Trigger authority: workflow_dispatch only" >> "$GITHUB_STEP_SUMMARY"
-          echo "Scheduling authority: StegVerse-Labs/StegVerse-Healer" >> "$GITHUB_STEP_SUMMARY"
-          echo "Repository mutation: none" >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          test -z "${GITHUB_TOKEN:-}"
+          test -z "${GH_TOKEN:-}"
+          echo "SCW_HOSTED_UPTIME=RETIRED"
+          echo "Production commands: scripts/status/uptime_probe.py + scripts/status/publish_status.sh"
+          echo "Production carrier: single StegVerse resident heartbeat via Healer sovereign scheduler"
+          echo "GitHub token production authority: NONE"
