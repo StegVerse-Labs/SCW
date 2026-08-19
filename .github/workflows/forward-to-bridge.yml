@@ -1,20 +1,21 @@
 # .github/workflows/forward-to-bridge.yml
-name: Forward PR to StegVerse AI Bridge
+name: Forward PR to StegVerse AI Bridge — RETIRED
 
 on:
-  pull_request:
-    types: [opened, reopened, synchronize]
+  workflow_dispatch: {}
+
+permissions: {}
 
 jobs:
-  forward:
+  retired:
     runs-on: ubuntu-latest
     steps:
-      - name: Call repository_dispatch on bridge
-        env:
-          GH_TOKEN: ${{ secrets.GH_STEGVERSE_AI_TOKEN }}
+      - name: Assert retired credential boundary
         run: |
-          echo "${GH_TOKEN}" | gh auth login --with-token
-          gh api repos/StegVerse/hybrid-collab-bridge/dispatches \
-            -X POST \
-            -F event_type="stegverse-ai-review" \
-            -F client_payload="{\"target_repo\":\"${GITHUB_REPOSITORY}\",\"pr_number\":${{ github.event.pull_request.number }}}"
+          set -euo pipefail
+          test -z "${GH_TOKEN:-}"
+          test -z "${GH_STEGVERSE_AI_TOKEN:-}"
+          test -z "${GITHUB_TOKEN:-}"
+          echo "LEGACY_BRIDGE_DISPATCH=RETIRED"
+          echo "Reason: direct non-TV/TVC credential consumption is not an admissible production authority path."
+          echo "Replacement requirement: route any future bridge dispatch through bounded TV/TVC admission without exporting credential material to the consumer workflow."
