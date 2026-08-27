@@ -1,15 +1,15 @@
+name: PR Guidance — RETIRED HOSTED PR MUTATION
 
-name: PR Guidance (assistant stub)
-on: [pull_request]
+on:
+  workflow_dispatch: {}
+
+permissions: {}
+
 jobs:
-  review:
+  retired:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - name: Guidance
-        run: python3 scripts/ci/ai_reviewer_stub.py > review.txt
-      - name: Comment
-        uses: marocchino/sticky-pull-request-comment@v2
-        with:
-          path: review.txt
+      - run: |
+          set -euo pipefail
+          echo "SCW_HOSTED_PR_COMMENT_MUTATION=RETIRED"
+          echo "GitHub Actions review/comment authority: NONE"

@@ -1,21 +1,20 @@
+name: Release Compatibility Marker — RETIRED HOSTED AUTHORITY
 
-name: Release (semantic-release)
 on:
-  push:
-    branches: [ "main" ]
+  workflow_dispatch: {}
+
+permissions: {}
+
 jobs:
-  release:
+  retired:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - uses: actions/setup-node@v4
-        with: { node-version: '20' }
-      - name: Install semantic-release
+      - name: Record sovereign release boundary
         run: |
-          npm init -y >/dev/null 2>&1 || true
-          npm i -D semantic-release @semantic-release/changelog @semantic-release/git @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/github
-      - name: Run semantic-release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
+          set -euo pipefail
+          test -z "${GITHUB_TOKEN:-}"
+          test -z "${GH_TOKEN:-}"
+          echo "SCW_HOSTED_RELEASE_AUTHORITY=RETIRED"
+          echo "Credential authority: TV/TVC"
+          echo "GitHub Actions role: validation/transport only"
+          echo "Hosted tag/release/repository mutation authority: NONE"
