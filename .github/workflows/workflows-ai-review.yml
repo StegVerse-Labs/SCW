@@ -1,88 +1,15 @@
-name: Workflows AI Review (SCW)
+name: Workflows AI Review — RETIRED HOSTED MUTATION
 
 on:
-  workflow_dispatch:
-    inputs:
-      mode:
-        description: "review mode (full / light / diff)"
-        required: false
-        default: "full"
+  workflow_dispatch: {}
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
-  ai_review:
+  retired:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Show context
-        run: |
-          echo "AI Review running on repo: $GITHUB_REPOSITORY"
-          echo "Mode: ${{ github.event.inputs.mode }}"
-          echo "Commit: $GITHUB_SHA"
-          echo "------------------------------------------"
-
-      - name: Placeholder AI Review
-        id: review
-        run: |
-          echo "------------------------------------------"
-          echo "StegVerse Labs :: SCW :: AI Reviewer v0.2"
-          echo "------------------------------------------"
-          echo "Analysis placeholder running..."
-          echo "Future version will parse workflows and generate PR comments."
-          echo ""
-          mkdir -p .steg/state
-          mkdir -p .github/docs
-
-          # write AI summary (human readable)
-          cat <<EOF > .github/docs/AI_REVIEW_SUMMARY.md
-# StegVerse :: SCW — AI Review Output
-
-**Mode:** ${{ github.event.inputs.mode }}
-**Commit:** $GITHUB_SHA
-**Timestamp (UTC):** $(date -u)
-
-Status: *Stub execution successful. Full logic coming next upgrade.*
-
-Generated files:
-- .github/docs/AI_REVIEW_SUMMARY.md
-- .steg/state/ai_review_last_run.json
-EOF
-
-          # write machine state
-          cat <<EOF > .steg/state/ai_review_last_run.json
-{
-  "repo": "${GITHUB_REPOSITORY}",
-  "commit": "${GITHUB_SHA}",
-  "timestamp_utc": "$(date -u +"%Y-%m-%dT%H:%M:%SZ")",
-  "mode": "${{ github.event.inputs.mode }}",
-  "review_stub": true
-}
-EOF
-
-      - name: Commit Outputs (if changed)
-        run: |
-          git config user.name "StegVerse AI"
-          git config user.email "ai@stegverse.org"
-
-          if ! git diff --quiet; then
-            git add .github/docs/AI_REVIEW_SUMMARY.md
-            git add .steg/state/ai_review_last_run.json
-            git commit -m "AI review snapshot - stub update"
-            git push origin HEAD:${GITHUB_REF#refs/heads/}
-          else
-            echo "No generated file changes detected."
-          fi
-
-      - name: Summary
-        run: |
-          echo "## AI Review Completed" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Summary: .github/docs/AI_REVIEW_SUMMARY.md" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Machine log: .steg/state/ai_review_last_run.json" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "✔ This confirms Phase 2 is complete." >> "$GITHUB_STEP_SUMMARY"
-          echo "Next Step → Phase 3: actual workflow analysis + automated fixes." >> "$GITHUB_STEP_SUMMARY"
+      - run: |
+          set -euo pipefail
+          echo "SCW_HOSTED_AI_REVIEW_MUTATION=RETIRED"
+          echo "No hosted repository mutation or credential authority."

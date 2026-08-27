@@ -1,73 +1,15 @@
-name: Workflows State Snapshot (StegVerse State Engine)
+name: Workflows State Snapshot — RETIRED HOSTED MUTATION
 
 on:
   workflow_dispatch: {}
-  push:
-    branches: [ "main" ]
-    paths:
-      - ".steg/state/**"
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
-  snapshot:
+  retired:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Generate state snapshot
-        shell: bash
-        run: |
+      - run: |
           set -euo pipefail
-          python scripts/state_reader.py snapshot \
-            --events-path ".steg/state/events.jsonl" \
-            --output ".github/docs/STATE_SNAPSHOT.md"
-
-      - name: Commit snapshot (if changed)
-        shell: bash
-        run: |
-          set -e
-
-          SNAP_FILE=".github/state/workflows_state.json"
-
-          # If snapshot file doesn’t exist or has no diff, nothing to do
-          if [ ! -f "$SNAP_FILE" ]; then
-            echo "No snapshot file found to commit."
-          else
-            git add "$SNAP_FILE" || true
-
-            if git diff --cached --quiet; then
-              echo "No snapshot changes to commit."
-            else
-              git config user.name  "StegVerse Bot"
-              git config user.email "bot@stegverse.org"
-              git commit -m "state: update workflows snapshot" || true
-              git push origin HEAD:main || true
-            fi
-          fi
-
-          echo "snapshot-commit-step-complete"
-          
-      - name: Summary
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          echo "## Workflows State Snapshot" >> "$GITHUB_STEP_SUMMARY"
-          if [ -f ".github/docs/STATE_SNAPSHOT.md" ]; then
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-            cat ".github/docs/STATE_SNAPSHOT.md" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "_No STATE_SNAPSHOT.md generated (maybe no events yet?)._" >> "$GITHUB_STEP_SUMMARY"
-          fi
+          echo "SCW_HOSTED_STATE_SNAPSHOT_MUTATION=RETIRED"
+          echo "Observation may be reproduced credential-free; repository mutation authority remains NONE."
