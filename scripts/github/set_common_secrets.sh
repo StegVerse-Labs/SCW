@@ -5,7 +5,6 @@ REPO="${1:?Usage: set_common_secrets.sh <owner/repo>}"
 set_secret(){ scripts/github/set_secret.sh "$REPO" "$1" "${2:-}"; }
 echo "[i] Leave blank to skip"
 read -r -p "VERCEL_TOKEN: " VERCEL_TOKEN; [ -n "$VERCEL_TOKEN" ] && set_secret VERCEL_TOKEN "$VERCEL_TOKEN"
-read -r -p "NETLIFY_AUTH_TOKEN: " NETLIFY_AUTH_TOKEN; [ -n "$NETLIFY_AUTH_TOKEN" ] && set_secret NETLIFY_AUTH_TOKEN "$NETLIFY_AUTH_TOKEN"
 read -r -p "MAILGUN_API_KEY: " MAILGUN_API_KEY; [ -n "$MAILGUN_API_KEY" ] && set_secret MAILGUN_API_KEY "$MAILGUN_API_KEY"
 read -r -p "MAILGUN_DOMAIN: " MAILGUN_DOMAIN; [ -n "$MAILGUN_DOMAIN" ] && set_secret MAILGUN_DOMAIN "$MAILGUN_DOMAIN"
 read -r -p "NOTIFY_EMAIL_TO: " NOTIFY_EMAIL_TO; [ -n "$NOTIFY_EMAIL_TO" ] && set_secret NOTIFY_EMAIL_TO "$NOTIFY_EMAIL_TO"
