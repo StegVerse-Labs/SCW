@@ -7,10 +7,6 @@ if command -v vercel >/dev/null 2>&1 && [ -n "${VERCEL_TOKEN:-}" ]; then
   echo "[i] Trying Vercel deploy (site_vercel)"
   (cd site_vercel && vercel --prod --token "$VERCEL_TOKEN" --confirm && DEPLOYED_URL="$(vercel url --token "$VERCEL_TOKEN")")
 fi
-if [ -z "$DEPLOYED_URL" ] && command -v netlify >/dev/null 2>&1 && [ -n "${NETLIFY_AUTH_TOKEN:-}" ]; then
-  echo "[i] Trying Netlify deploy (site_netlify)"
-  (cd site_netlify && netlify deploy --dir=. --prod --json && DEPLOYED_URL="$(netlify status | awk '/URL/{print $2}' | tail -n1)")
-fi
 if [ -z "$DEPLOYED_URL" ]; then
   echo "[i] Falling back to GitHub Pages (gh-pages)"
   git fetch origin gh-pages || true
